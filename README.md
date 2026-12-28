@@ -20,24 +20,39 @@ Cross-subject leakage                                            Every chunk sto
 
 rag-notebook/
 ├── .env                          # Local API keys & DB URL (gitignored)
+
 ├── .gitignore
 ├── docker-compose.yml            # PostgreSQL 16 + pgvector container
+
 ├── requirements.txt              # Python dependencies
+
 ├── schema.sql                    # Tables + HNSW & GIN indexes
+
 ├── app/
 │   ├── main.py                   # FastAPI routes + serves web UI at /
+
 │   ├── config.py                 # Pydantic settings loader (.env)
+
 │   ├── db.py                     # Asyncpg connection pool + pgvector codec
+
 │   ├── schemas.py                # Request/response & strict citation models
+
 │   ├── static/
 │   │   └── index.html            # Zero-dependency NotebookLM-style UI
+
 │   ├── core/
 │   │   ├── parser.py             # Page-aware PDF/MD/TXT parser + scan flag
+
 │   │   ├── chunker.py            # Heading/paragraph token packer w/ overlap
+
 │   │   ├── embeddings.py         # Batch Gemini embeddings w/ 429 backoff
+
 │   │   ├── retrieval.py          # Scoped hybrid search + RRF SQL query
+
 │   │   └── generation.py         # Query rewrite + JSON prompt + validator
+
 │   └── workers/                  # Planned: async background ingest + OCR
+
 └── tests/                        # Planned: citation & refusal eval suite
 
 
