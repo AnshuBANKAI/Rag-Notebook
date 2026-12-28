@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+asyncpg
+pgvector
+pymupdf
+tiktoken
+google-genai
+python-multipart
+pydantic-settings
+pytest
