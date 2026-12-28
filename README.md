@@ -5,6 +5,7 @@ A citation-verified Retrieval-Augmented Generation (RAG) notebook app built with
 Every sentence in an answer must cite the exact uploaded file and page number (`[n]`). When your sources do not contain the answer, the app refuses to guess and responds with `"This information is not in your sources."`
 
 > **Core rule — NO SOURCE, NO SENTENCE:** Prompts are probabilistic; citation checking is deterministic. Every LLM response is returned as structured JSON and validated in Python before anything renders in the UI.
+> 
 
 ## Problems Solved
 
@@ -15,6 +16,7 @@ Every sentence in an answer must cite the exact uploaded file and page number (`
 | **Incompatible retriever score scales** | Distribution-free **Reciprocal Rank Fusion (RRF, $k=60$)** merges ordinal ranks rather than adding uncalibrated cosine and lexical scores. |
 | **Multi-turn context drift** | Follow-up questions (e.g., *"explain the second point"*) are rewritten into standalone queries only when conversation history exists. |
 | **Cross-subject leakage** | Every chunk stores a denormalized `notebook_id` and every retrieval query filters strictly inside that notebook. |
+
 
 ## Architecture & Request Flow
 
@@ -43,6 +45,7 @@ flowchart LR
     end
 ```
 
+
 ### Citation Gate Decision Flow (`NO SOURCE, NO SENTENCE`)
 
 ```mermaid
@@ -61,6 +64,7 @@ flowchart TD
     CHK -- "No" --> REF
     CHK -- "Yes" --> OUT["Render cited answer + source drawer"]
 ```
+
 
 ### Database Schema
 
@@ -97,6 +101,7 @@ erDiagram
     }
 ```
 
+
 ### Key Technical & Statistical Choices
 
 * **Cosine Distance (`<=>`):** Measures angular similarity independent of chunk length: `1 - (u · v) / (||u|| ||v||)`.
@@ -131,6 +136,7 @@ rag-notebook/
 └── tests/                        # Planned: citation & refusal eval suite
 ```
 
+
 ## Getting Started (Windows / PowerShell)
 
 ### Prerequisites
@@ -138,6 +144,7 @@ rag-notebook/
 * Python 3.11+
 * Docker Desktop (with WSL 2 backend)
 * Free API key from [Google AI Studio](https://www.google.com/search?q=https%3A%2F%2Faistudio.google.com)
+* 
 
 ### 1. Clone & Set Up Virtual Environment
 
@@ -148,6 +155,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
 
 ### 2. Configure Environment (`.env`)
 
@@ -162,12 +170,14 @@ REWRITE_MODEL=gemini-3.5-flash-lite
 
 *(Port `5433` is mapped in `docker-compose.yml` to avoid conflicts with any local Windows PostgreSQL on `5432`.)*
 
+
 ### 3. Start PostgreSQL (`pgvector`) & Apply Schema
 
 ```powershell
 docker compose up -d
 Get-Content schema.sql | docker exec -i rag_postgres psql -U rag -d ragdb
 ```
+
 
 ### 4. Run the App
 
@@ -177,6 +187,7 @@ uvicorn app.main:app --reload
 
 * **Web UI:** `http://127.0.0.1:8000/`
 * **API Docs (Swagger):** `http://127.0.0.1:8000/docs`
+
 
 ## API Endpoints
 
@@ -190,6 +201,7 @@ uvicorn app.main:app --reload
 | `POST` | `/notebooks/{notebook_id}/documents` | Parse, chunk, embed, and index PDF/MD/TXT |
 | `POST` | `/ask` | Rewrite query, run hybrid RRF search, return verified cited JSON |
 
+
 ## Roadmap (Phase 2)
 
 * **Background Ingestion Queue:** Add Redis + object storage (MinIO/S3) with `202 Accepted` and status polling.
@@ -199,5 +211,6 @@ uvicorn app.main:app --reload
 
 ## Privacy Note
 
-The free Gemini API tier enforces rate limits and may use prompts and responses to improve Google products. Avoid uploading confidential or sensitive documents while using the free tier.#   R a g - N o t e b o o k  
+The free Gemini API tier enforces rate limits and may use prompts and responses to improve Google products. Avoid uploading confidential or sensitive documents while using the free tier.#   R a g - N o t e b o o k 
+ 
  
